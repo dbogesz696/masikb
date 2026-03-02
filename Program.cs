@@ -1,7 +1,7 @@
 using GameStore.Data;
 using GameStore.Endpoints;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Options;
+
 
 var builder = WebApplication.CreateBuilder(args);
 
