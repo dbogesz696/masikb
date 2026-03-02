@@ -6,7 +6,7 @@ namespace GameStore.Mapping;
 
 public static class massageMapping
 {
-     public static MassagesDeteailsDto ToGameDetailsDto(this massages massages)
+     public static MassagesDeteailsDto ToMassagesDetailsDto(this massages massages)
     {
         return  new(
                 massages.id_massage,

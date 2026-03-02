@@ -12,51 +12,50 @@ public static class idopontokEndpoints
     public static RouteGroupBuilder MapidopontokEndpoints(this WebApplication app)
     {
         //Get /games
-        var group = app.MapGroup("games").WithParameterValidation();
+        var group = app.MapGroup("idopont").WithParameterValidation();
 
         group.MapGet("/", async (massagesContext dbContext) =>
-         await dbContext.idopont.Include(idopont => idopont.Genre)
-                        .Select(idopont => idopont.ToGameSummaryDto())
+         await dbContext.idopontok.Select(idopont => idopont.ToIdopontokDetalsDto())
                         .AsNoTracking().ToListAsync());
           
         // Get /games/1
         group.MapGet("/{id}", async (int id, massagesContext dbContext) =>
         {
-            idopontok? idopontok = await dbContext.idopont.FindAsync(id);
+            idopontok? idopontok = await dbContext.idopontok.FindAsync(id);
 
-            return idopontok is null ? Results.NotFound() : Results.Ok(idopontok.ToidopontokDetailsDto());
+            return idopontok is null ? Results.NotFound() : Results.Ok(idopontok.ToIdopontokDetalsDto());
         });
         
          //Post /games
-        group.MapPost("/", async (creategameDto newidopont, massagesContext dbContext) =>
+        group.MapPost("/", async (CreateIdopontokDto newidopont, massagesContext dbContext) =>
         {
-        Game idopont = newidopont.ToEntity();
+        idopontok idopont = newidopont.ToEntity();
            
-        dbContext.idopont.Add(game);
+        dbContext.idopontok.Add(idopont);
         await dbContext.SaveChangesAsync();
             
-        return Results.CreatedAtRoute(GetidopontokEndpointName, new { id = game.Id }, game.ToGameDetailsDto());
+        return Results.CreatedAtRoute(GetidopontokEndpointName, new { id = idopont.id_idopontok }, idopont.ToIdopontokDetalsDto());
         });
 
         // Put /games/1
-        group.MapPut("/{id}", async (int id, UpdateIdopontokDto updatedGame, massagesContext dbContex) =>
+        group.MapPut("/{id}", async (int id, UpdateIdopontokDto updatedIdo, massagesContext dbContex) =>
         {
-            var existingidopnt = await dbContex.idopont.FindAsync(id);
+            var existingidopnt = await dbContex.idopontok.FindAsync(id);
             if (existingidopnt is null)
             {
                 return Results.NotFound();
             }
 
-            dbContex.Entry(existingidopnt).CurrentValues.SetValues(UpdateIdopontokDto.ToEntity(id));
+            dbContex.Entry(existingidopnt).CurrentValues.SetValues(updatedIdo.ToEntity(id));
             await dbContex.SaveChangesAsync();
             return Results.NoContent();
         });
 
         // Delete /games/1
 
-        group.MapDelete("/{id}", async (int id,GameStoreContext dbContex) =>
+        group.MapDelete("/{id}", async (int id,massagesContext dbContex) =>
         {
-           await dbContex.idopont.Where(game => game.Id == id).ExecuteDeleteAsync();
+           await dbContex.idopontok.Where(idopont => idopont.id_idopontok == id).ExecuteDeleteAsync();
 
             return Results.NoContent();
         });
