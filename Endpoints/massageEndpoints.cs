@@ -30,7 +30,7 @@ public static class massageEndpoints
 
         group.MapDelete("/{id}", async (int id,massagesContext dbContex) =>
         {
-           await dbContex.massages.Where(massage => massage.id_massage == id).ExecuteDeleteAsync();
+           await dbContex.massages.Where(massage => massage.id == id).ExecuteDeleteAsync();
 
             return Results.NoContent();
         });

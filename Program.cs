@@ -16,5 +16,5 @@ app.MapugyfelekEndpoints();
 
 
 await app.MigrateDB();
-
 app.Run();
+

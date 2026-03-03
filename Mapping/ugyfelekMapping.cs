@@ -10,7 +10,7 @@ public static class ugyfelekMapping
     {
         return new ugyfelek()
         {
-            id_ugyfelek = ugyfelek.id_ugyfelek,
+            id = ugyfelek.id_ugyfelek,
             nev = ugyfelek.nev,
             teloszam = ugyfelek.teloszam,
         };
@@ -20,7 +20,7 @@ public static class ugyfelekMapping
     {
            return new ugyfelek()
         {
-            id_ugyfelek = ugyfelek.id_ugyfelek,
+            id = ugyfelek.id_ugyfelek,
             nev = ugyfelek.nev,
             teloszam = ugyfelek.teloszam,
         };
@@ -28,7 +28,7 @@ public static class ugyfelekMapping
      public static UgyfelekDetailsDto ToUgyfelekDetailsDto(this ugyfelek ugyfelek)
     {
         return  new(
-                ugyfelek.id_ugyfelek,
+                ugyfelek.id,
                 ugyfelek.nev,
                 ugyfelek.teloszam
             );

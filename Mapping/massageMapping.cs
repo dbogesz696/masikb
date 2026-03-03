@@ -9,7 +9,7 @@ public static class massageMapping
      public static MassagesDeteailsDto ToMassagesDetailsDto(this massages massages)
     {
         return  new(
-                massages.id_massage,
+                massages.id,
                 massages.massagetype,
                 massages.price
             );

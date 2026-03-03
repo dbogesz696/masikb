@@ -20,7 +20,7 @@ public static class idopontokMapping
     {
         return new idopontok()
         {   
-            id_idopontok = id,
+            id = id,
             id_massage = idopontok.id_massage,
             id_ugyfelek = idopontok.id_ugyfelek,
             idopont = idopontok.idopont
@@ -29,7 +29,7 @@ public static class idopontokMapping
      public static IdopontokDetalsDto ToIdopontokDetalsDto(this idopontok idopontok)
     {
         return  new(
-                idopontok.id_idopontok,
+                idopontok.id,
                 idopontok.id_massage,
                 idopontok.id_ugyfelek,
                 idopontok.idopont

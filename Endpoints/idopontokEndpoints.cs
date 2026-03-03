@@ -34,7 +34,7 @@ public static class idopontokEndpoints
         dbContext.idopontok.Add(idopont);
         await dbContext.SaveChangesAsync();
             
-        return Results.CreatedAtRoute(GetidopontokEndpointName, new { id = idopont.id_idopontok }, idopont.ToIdopontokDetalsDto());
+        return Results.CreatedAtRoute(GetidopontokEndpointName, new { id = idopont.id }, idopont.ToIdopontokDetalsDto());
         });
 
         // Put /games/1
@@ -55,7 +55,7 @@ public static class idopontokEndpoints
 
         group.MapDelete("/{id}", async (int id,massagesContext dbContex) =>
         {
-           await dbContex.idopontok.Where(idopont => idopont.id_idopontok == id).ExecuteDeleteAsync();
+           await dbContex.idopontok.Where(idopont => idopont.id == id).ExecuteDeleteAsync();
 
             return Results.NoContent();
         });
