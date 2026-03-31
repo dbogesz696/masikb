@@ -2,10 +2,10 @@ using System;
 
 namespace GameStore.Entities;
 
-public class idopontok
+public class Idopontok
 {
-public int id { get; set; }
-public int id_massage { get; set; }
-public int id_ugyfelek { get; set; }
-public  DateTime idopont { get; set; }
+public int Id { get; set; }
+public int Id_massage { get; set; }
+public int Id_ugyfelek { get; set; }
+public  DateTime MassaageIdopont { get; set; }
 }

@@ -3,8 +3,8 @@ namespace GameStore.DTOS;
 
 public record class IdopontokDetalsDto
 (
-      int id_idopontok,
-      int id_massage,
-      int id_ugyfelek,
-      DateTime idopont 
+      int Id,
+      int Id_massage,
+      int Id_ugyfelek,
+      DateTime MassaageIdopont 
 );

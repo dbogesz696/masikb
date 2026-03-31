@@ -15,6 +15,6 @@ app.MapmassageEndpoints();
 app.MapugyfelekEndpoints();
 
 
-//await app.MigrateDBAsync();
+//await app.MigrateDbAsync();
 app.Run();
 

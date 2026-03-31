@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 #nullable disable
 
-namespace GameStore.Migrations
+namespace GameStore.Data.Migrations
 {
     [DbContext(typeof(massagesContext))]
     partial class massagesContextModelSnapshot : ModelSnapshot
@@ -22,13 +22,13 @@ namespace GameStore.Migrations
 
             MySqlModelBuilderExtensions.AutoIncrementColumns(modelBuilder);
 
-            modelBuilder.Entity("GameStore.Entities.idopontok", b =>
+            modelBuilder.Entity("GameStore.Entities.Idopontok", b =>
                 {
-                    b.Property<int>("id")
+                    b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("id"));
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<int>("id_massage")
                         .HasColumnType("int");
@@ -39,12 +39,12 @@ namespace GameStore.Migrations
                     b.Property<DateTime>("idopont")
                         .HasColumnType("datetime(6)");
 
-                    b.HasKey("id");
+                    b.HasKey("Id");
 
                     b.ToTable("idopontok");
                 });
 
-            modelBuilder.Entity("GameStore.Entities.massages", b =>
+            modelBuilder.Entity("GameStore.Entities.Massages", b =>
                 {
                     b.Property<int>("id")
                         .ValueGeneratedOnAdd()
@@ -64,13 +64,13 @@ namespace GameStore.Migrations
                     b.ToTable("massages");
                 });
 
-            modelBuilder.Entity("GameStore.Entities.ugyfelek", b =>
+            modelBuilder.Entity("GameStore.Entities.Ugyfelek", b =>
                 {
-                    b.Property<int>("id")
+                    b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("id"));
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<string>("nev")
                         .IsRequired()
@@ -80,7 +80,7 @@ namespace GameStore.Migrations
                         .IsRequired()
                         .HasColumnType("longtext");
 
-                    b.HasKey("id");
+                    b.HasKey("Id");
 
                     b.ToTable("ugyfelek");
                 });

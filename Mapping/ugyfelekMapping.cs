@@ -6,32 +6,30 @@ namespace GameStore.Mapping;
 
 public static class ugyfelekMapping
 {
-    public static ugyfelek ToEntity(this CreateUgyfelekDto ugyfelek)
+    public static Ugyfelek ToEntity(this CreateUgyfelekDto ugyfelek)
     {
-        return new ugyfelek()
+        return new Ugyfelek()     
         {
-            id = ugyfelek.id_ugyfelek,
-            nev = ugyfelek.nev,
-            teloszam = ugyfelek.teloszam,
+            Nev = ugyfelek.Nev,
+            Telefonszam = ugyfelek.Telefonszam,
         };
     }   
 
-     public static ugyfelek ToEntity(this UpdateUgyfelekDto ugyfelek, int id)
+     public static Ugyfelek ToEntity(this UpdateUgyfelekDto ugyfelek, int id)
     {
-           return new ugyfelek()
+           return new Ugyfelek()
         {
-            id = ugyfelek.id_ugyfelek,
-            nev = ugyfelek.nev,
-            teloszam = ugyfelek.teloszam,
+            Id = ugyfelek.Id,
+            Nev = ugyfelek.Nev,
+            Telefonszam = ugyfelek.Telefonszam,
         };
     } 
-     public static UgyfelekDetailsDto ToUgyfelekDetailsDto(this ugyfelek ugyfelek)
+     public static UgyfelekDetailsDto ToUgyfelekDetailsDto(this Ugyfelek ugyfelek)
     {
         return  new(
-                ugyfelek.id,
-                ugyfelek.nev,
-                ugyfelek.teloszam
+                ugyfelek.Id,
+                ugyfelek.Nev,
+                ugyfelek.Telefonszam
             );
     }
 }
-//l

@@ -1,5 +1,8 @@
-GET http://localhost:5225/games
-
+GET http://localhost:5225/idopontok
+###
+GET http://localhost:5225/ugyfelek
+###
+GET http://localhost:5225/massages
 ###
 GET http://localhost:5225/games/1
 

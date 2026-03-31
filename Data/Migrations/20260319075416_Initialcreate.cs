@@ -4,10 +4,10 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace GameStore.Migrations
+namespace GameStore.Data.Migrations
 {
     /// <inheritdoc />
-    public partial class InitialCreate : Migration
+    public partial class Initialcreate : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -19,7 +19,7 @@ namespace GameStore.Migrations
                 name: "idopontok",
                 columns: table => new
                 {
-                    id = table.Column<int>(type: "int", nullable: false)
+                    Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
                     id_massage = table.Column<int>(type: "int", nullable: false),
                     id_ugyfelek = table.Column<int>(type: "int", nullable: false),
@@ -27,7 +27,7 @@ namespace GameStore.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_idopontok", x => x.id);
+                    table.PrimaryKey("PK_idopontok", x => x.Id);
                 })
                 .Annotation("MySql:CharSet", "utf8mb4");
 
@@ -51,7 +51,7 @@ namespace GameStore.Migrations
                 name: "ugyfelek",
                 columns: table => new
                 {
-                    id = table.Column<int>(type: "int", nullable: false)
+                    Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
                     nev = table.Column<string>(type: "longtext", nullable: false)
                         .Annotation("MySql:CharSet", "utf8mb4"),
@@ -60,7 +60,7 @@ namespace GameStore.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_ugyfelek", x => x.id);
+                    table.PrimaryKey("PK_ugyfelek", x => x.Id);
                 })
                 .Annotation("MySql:CharSet", "utf8mb4");
         }

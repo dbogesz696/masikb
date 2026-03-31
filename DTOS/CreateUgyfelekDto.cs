@@ -3,7 +3,6 @@ namespace GameStore.DTOS;
 
 public record class CreateUgyfelekDto
 (
-int id_ugyfelek,
-[Required][StringLength(50)] string nev , 
-[Required] string teloszam 
+[Required][StringLength(50)] string Nev , 
+[Required] string Telefonszam 
 );

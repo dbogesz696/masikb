@@ -6,12 +6,12 @@ namespace GameStore.Mapping;
 
 public static class massageMapping
 {
-     public static MassagesDeteailsDto ToMassagesDetailsDto(this massages massages)
+     public static MassagesDeteailsDto ToMassagesDetailsDto(this Massages massages)
     {
         return  new(
-                massages.id,
-                massages.massagetype,
-                massages.price
+                massages.Id,
+                massages.MessageType,
+                massages.Price
             );
     }
 }

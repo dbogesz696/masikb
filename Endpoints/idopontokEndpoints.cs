@@ -12,7 +12,7 @@ public static class idopontokEndpoints
     public static RouteGroupBuilder MapidopontokEndpoints(this WebApplication app)
     {
         //Get /games
-        var group = app.MapGroup("idopont").WithParameterValidation();
+        var group = app.MapGroup("idopontok").WithParameterValidation();
 
         group.MapGet("/", async (massagesContext dbContext) =>
          await dbContext.idopontok.Select(idopont => idopont.ToIdopontokDetalsDto())
@@ -21,7 +21,7 @@ public static class idopontokEndpoints
         // Get /games/1
         group.MapGet("/{id}", async (int id, massagesContext dbContext) =>
         {
-            idopontok? idopontok = await dbContext.idopontok.FindAsync(id);
+            Idopontok? idopontok = await dbContext.idopontok.FindAsync(id);
 
             return idopontok is null ? Results.NotFound() : Results.Ok(idopontok.ToIdopontokDetalsDto());
         });
@@ -29,12 +29,12 @@ public static class idopontokEndpoints
          //Post /games
         group.MapPost("/", async (CreateIdopontokDto newidopont, massagesContext dbContext) =>
         {
-        idopontok idopont = newidopont.ToEntity();
+        Idopontok idopont = newidopont.ToEntity();
            
         dbContext.idopontok.Add(idopont);
         await dbContext.SaveChangesAsync();
             
-        return Results.CreatedAtRoute(GetidopontokEndpointName, new { id = idopont.id }, idopont.ToIdopontokDetalsDto());
+        return Results.CreatedAtRoute(GetidopontokEndpointName, new { id = idopont.Id }, idopont.ToIdopontokDetalsDto());
         });
 
         // Put /games/1
@@ -55,7 +55,7 @@ public static class idopontokEndpoints
 
         group.MapDelete("/{id}", async (int id,massagesContext dbContex) =>
         {
-           await dbContex.idopontok.Where(idopont => idopont.id == id).ExecuteDeleteAsync();
+           await dbContex.idopontok.Where(idopont => idopont.Id == id).ExecuteDeleteAsync();
 
             return Results.NoContent();
         });

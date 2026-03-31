@@ -12,7 +12,7 @@ public static class massageEndpoints
     public static RouteGroupBuilder MapmassageEndpoints(this WebApplication app)
     {
         //Get /games
-        var group = app.MapGroup("massage").WithParameterValidation();
+        var group = app.MapGroup("massages").WithParameterValidation();
 
         group.MapGet("/", async (massagesContext dbContext) =>
          await dbContext.massages.Select(massage => massage.ToMassagesDetailsDto())
@@ -21,7 +21,7 @@ public static class massageEndpoints
         // Get /games/1
         group.MapGet("/{id}", async (int id, massagesContext dbContext) =>
         {
-            massages? massages = await dbContext.massages.FindAsync(id);
+            Massages? massages = await dbContext.massages.FindAsync(id);
 
             return massages is null ? Results.NotFound() : Results.Ok(massages.ToMassagesDetailsDto);
         });
@@ -30,7 +30,7 @@ public static class massageEndpoints
 
         group.MapDelete("/{id}", async (int id,massagesContext dbContex) =>
         {
-           await dbContex.massages.Where(massage => massage.id == id).ExecuteDeleteAsync();
+           await dbContex.massages.Where(massage => massage.Id == id).ExecuteDeleteAsync();
 
             return Results.NoContent();
         });
@@ -38,3 +38,4 @@ public static class massageEndpoints
         return group;
     }
 }
+

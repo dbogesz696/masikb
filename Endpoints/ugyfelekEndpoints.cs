@@ -21,7 +21,7 @@ public static class ugyfelekEndpoints
         // Get /games/1
         group.MapGet("/{id}", async (int id, massagesContext dbContext) =>
         {
-            ugyfelek? ugyfelek = await dbContext.ugyfelek.FindAsync(id);
+            Ugyfelek? ugyfelek = await dbContext.ugyfelek.FindAsync(id);
 
             return ugyfelek is null ? Results.NotFound() : Results.Ok(ugyfelek.ToUgyfelekDetailsDto);
         });
@@ -29,12 +29,12 @@ public static class ugyfelekEndpoints
          //Post /games
         group.MapPost("/", async (CreateUgyfelekDto newugyfelek, massagesContext dbContext) =>
         {
-        ugyfelek ugyfelek = newugyfelek.ToEntity();
+        Ugyfelek ugyfelek = newugyfelek.ToEntity();
            
         dbContext.ugyfelek.Add(ugyfelek);
         await dbContext.SaveChangesAsync();
             
-        return Results.CreatedAtRoute(GetugyfelekEndpointsName, new { id = ugyfelek.id }, ugyfelek.ToUgyfelekDetailsDto);
+        return Results.CreatedAtRoute(GetugyfelekEndpointsName, new { id = ugyfelek.Id }, ugyfelek.ToUgyfelekDetailsDto);
         });
 
         // Put /games/1
@@ -55,7 +55,7 @@ public static class ugyfelekEndpoints
 
         group.MapDelete("/{id}", async (int id,massagesContext dbContex) =>
         {
-           await dbContex.ugyfelek.Where(ugyfelek => ugyfelek.id == id).ExecuteDeleteAsync();
+           await dbContex.ugyfelek.Where(ugyfelek => ugyfelek.Id == id).ExecuteDeleteAsync();
 
             return Results.NoContent();
         });
